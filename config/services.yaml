@@ -25,8 +25,7 @@
           container: hyperlevel-gohigh-1
           server: local
     - Uptime Kuma:
-        href: https://status.merqato.digital
-        description: Uptime monitor, 10 checks
+        description: Internal monitor (loopback only) - heartbeat checks
         icon: uptime-kuma
         widget:
           type: docker
@@ -133,14 +132,6 @@
               label: Uptime h
 
 - Service Status:
-    - MerQato Status Page:
-        href: https://status.merqato.digital/status/merqato
-        description: Live up / down / uptime
-        icon: uptime-kuma
-        widget:
-          type: uptimekuma
-          url: https://status.merqato.digital
-          slug: merqato
     - Site Health:
         href: https://work.merqato.digital/hub/domains.json
         description: HTTPS probe of every public host
