@@ -70,3 +70,26 @@ batch-migrate the remaining repositories the same way.
 - Deleting GitHub repos (transition mirror stays until Forgejo backup/restore
   has been tested).
 - Any direct VPS/SSH use (owner directive until he says otherwise).
+
+## Current live setup (12 Dec 2026) — Cloudflare Tunnel from the owner PC
+
+`code.merqato.digital` is **live now**, served to the local pilot instance
+through Cloudflare Tunnel (owner model: code lives on the owner's machine,
+Cloudflare in front). Verified 12 Dec 2026: `/` and `/user/login` both return
+200 through the tunnel; registration is off and sign-in is required.
+
+- Tunnel: `merqato-local-pc` (id `38730146-0013-4d62-99fc-1f7aac1d1ae8`),
+  remotely managed. Route: `code.merqato.digital` → `http://127.0.0.1:3055`.
+- DNS: CNAME `code` → `<tunnel-id>.cfargotunnel.com`, proxied. (The earlier
+  `A` record to the old server IP was removed to make way for this.)
+- Connector: `cloudflared` runs on the owner PC from
+  `%USERPROFILE%\.merqato\cloudflared\` (binary + `token-command.txt` — the
+  token lives only there and in Cloudflare, **never in git**). It auto-starts
+  at logon via `MerQatoTunnel.bat` in the Windows Startup folder; launcher:
+  `start-tunnel.ps1` in the same folder. Logs: `cloudflared.log(.err)` there.
+- Manual restart if ever needed:
+  `powershell -ExecutionPolicy Bypass -File %USERPROFILE%\.merqato\cloudflared\start-tunnel.ps1`
+- Limits: the public address works only while the PC is on and the connector
+  is running. The Coolify production deploy above remains the end state once
+  a reachable Coolify home exists; GitHub stays as the transition mirror
+  until Forgejo backup/restore is tested.
