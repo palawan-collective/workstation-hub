@@ -229,9 +229,9 @@
         href: https://baia-arena.vercel.app
         description: Client site
         icon: vercel
-    - Repository Intelligence:
-        href: https://git.merqato.digital
-        description: Repo intelligence tool (Vercel)
+    - Code — Forgejo:
+        href: https://code.merqato.digital
+        description: Private repositories (self-hosted Forgejo)
         icon: github
     - SBI Medical Deck:
         href: https://presentation.merqato.digital

@@ -199,6 +199,14 @@ input, select { font: inherit; color: inherit; }
 }
 .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .topbar-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.access-links { display: none; align-items: center; gap: 4px; }
+.access-links a {
+  padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-2);
+  font-size: 12px; font-weight: 500; text-decoration: none; white-space: nowrap;
+}
+.access-links a:hover { color: var(--text); border-color: var(--accent); }
+@media (min-width: 1180px) { .access-links { display: flex; } }
 .page-title { font-size: 14px; font-weight: 600; white-space: nowrap; }
 
 .search {

@@ -55,6 +55,16 @@ keeps serving the old file. After any edit:
 docker exec social-caddy-1 caddy reload --config /etc/caddy/Caddyfile
 ```
 
+## Forgejo (code.merqato.digital) — staged, not yet deployed
+
+Self-hosted Forgejo is the planned code home (private repos, registration
+closed, dedicated non-admin agent account). The local pilot passed on
+12 Dec 2026; production files live in `forgejo/` in this repo (compose +
+deploy checklist). Owner directive (12 Dec 2026): no direct VPS/SSH use
+until the owner says so — Forgejo production deploys through Coolify +
+Cloudflare DNS only. Until then `code.merqato.digital` intentionally has
+no DNS record. See `forgejo/README.md`.
+
 ## Hub API endpoints
 
 | Path | Contents |

@@ -279,6 +279,8 @@ def seed_links():
     presets = [
         ("GitHub", "https://github.com/palawan-collective", "Infrastructure",
          "All repositories consolidated in palawan-collective", True, "github"),
+        ("Code — Forgejo", "https://code.merqato.digital", "Infrastructure",
+         "Self-hosted Forgejo: private repositories and history", True, "git-branch"),
         ("Vercel", "https://vercel.com/merqatodigital", "Infrastructure",
          "Deployments and production URLs", True, "vercel"),
         ("Cloudflare", "https://dash.cloudflare.com/4322261acf290539b992fbd803039ca7",

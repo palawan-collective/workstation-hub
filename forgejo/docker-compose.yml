@@ -1,0 +1,31 @@
+# MerQato Forgejo — production (code.merqato.digital), deployed via Coolify
+#
+# STATUS: staged, not yet deployed. Owner directive (12 Dec 2026): do not use
+# the VPS directly (no SSH / hand-run Docker) until the owner says so. This
+# service is deployed through the Coolify dashboard only, with DNS in
+# Cloudflare. See README.md in this folder.
+#
+# Coolify terminates/routs HTTPS by domain, so no ports are published here.
+# Git over HTTPS works through the Coolify proxy; SSH is disabled in v1.
+services:
+  server:
+    image: codeberg.org/forgejo/forgejo:15
+    container_name: forgejo
+    restart: unless-stopped
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      FORGEJO__server__DOMAIN: code.merqato.digital
+      FORGEJO__server__ROOT_URL: https://code.merqato.digital/
+      FORGEJO__server__HTTP_PORT: "3000"
+      FORGEJO__server__DISABLE_SSH: "true"
+      FORGEJO__service__DISABLE_REGISTRATION: "true"
+      FORGEJO__repository__DEFAULT_PRIVATE: private
+      FORGEJO__repository__FORCE_PRIVATE: "true"
+    volumes:
+      # Persistent storage — in Coolify, attach persistent storage at /data
+      # (or keep this named volume; back it up via Coolify + tested restore).
+      - forgejo-data:/data
+
+volumes:
+  forgejo-data:
