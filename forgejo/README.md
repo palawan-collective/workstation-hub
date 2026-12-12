@@ -73,15 +73,32 @@ batch-migrate the remaining repositories the same way.
 
 ## Current live setup (12 Dec 2026) — Cloudflare Tunnel from the owner PC
 
-`code.merqato.digital` is **live now**, served to the local pilot instance
-through Cloudflare Tunnel (owner model: code lives on the owner's machine,
-Cloudflare in front). Verified 12 Dec 2026: `/` and `/user/login` both return
-200 through the tunnel; registration is off and sign-in is required.
+`code.merqato.digital`, `work.merqato.digital` and `social.merqato.digital`
+are **live now**, served from this workstation through Cloudflare Tunnel
+(owner model: apps live on the owner's machine, Cloudflare in front).
+Verified 12 Dec 2026: all three return 200 (Forgejo registration off,
+sign-in required).
 
 - Tunnel: `merqato-local-pc` (id `38730146-0013-4d62-99fc-1f7aac1d1ae8`),
-  remotely managed. Route: `code.merqato.digital` → `http://127.0.0.1:3055`.
-- DNS: CNAME `code` → `<tunnel-id>.cfargotunnel.com`, proxied. (The earlier
-  `A` record to the old server IP was removed to make way for this.)
+  remotely managed. Routes:
+  `code.merqato.digital` → `http://127.0.0.1:3055` (Forgejo pilot),
+  `work.merqato.digital` → `http://127.0.0.1:3005` (Workstation Hub),
+  `social.merqato.digital` → `http://127.0.0.1:3102` (Social Content Factory).
+- DNS: CNAMEs `code`, `work`, `social` → `<tunnel-id>.cfargotunnel.com`,
+  proxied. (The earlier `A` records to the old server IP were removed.)
+- Local services (loopback/hidden processes, auto-start at logon via Startup
+  `.bat` files; launchers in `%USERPROFILE%\.merqato\`, logs in `...\logs\`):
+  - Workstation: `start-workstation.ps1` — `python app\server.py` with
+    `WS_PORT=3005`, `WS_DATA_DIR=<repo>\data`, `WS_STATIC_DIR=<repo>\app\static`.
+    This is a fresh local instance (own session secret + data); server-side
+    data was unreachable — merge back if that machine returns.
+  - Social: `start-social.ps1` — `node src\server.js` in the
+    `social-content-factory` clone; its API key lives only in that folder's
+    local `.env` (git-excluded via `.git/info/exclude`, never committed).
+    `/health` is open; `/render` + `/templates` need the `x-api-key` header.
+  - Restart any of them: run its launcher, or reboot and log on — Startup
+    runs `MerQatoTunnel.bat`, `MerQatoWorkstation.bat`, `MerQatoSocial.bat`.
+    (Forgejo itself is the Docker pilot container; restart via Docker.)
 - Connector: `cloudflared` runs on the owner PC from
   `%USERPROFILE%\.merqato\cloudflared\` (binary + `token-command.txt` — the
   token lives only there and in Cloudflare, **never in git**). It auto-starts
