@@ -83,7 +83,7 @@ sign-in required).
   remotely managed. Routes:
   `code.merqato.digital` → `http://127.0.0.1:3055` (Forgejo pilot),
   `work.merqato.digital` → `http://127.0.0.1:3005` (Workstation Hub),
-  `social.merqato.digital` → `http://127.0.0.1:3102` (Social Content Factory).
+  `social.merqato.digital` → `http://127.0.0.1:8000` (BrightBean Studio).
 - DNS: CNAMEs `code`, `work`, `social` → `<tunnel-id>.cfargotunnel.com`,
   proxied. (The earlier `A` records to the old server IP were removed.)
 - Local services (loopback/hidden processes, auto-start at logon via Startup
@@ -92,13 +92,22 @@ sign-in required).
     `WS_PORT=3005`, `WS_DATA_DIR=<repo>\data`, `WS_STATIC_DIR=<repo>\app\static`.
     This is a fresh local instance (own session secret + data); server-side
     data was unreachable — merge back if that machine returns.
-  - Social: `start-social.ps1` — `node src\server.js` in the
-    `social-content-factory` clone; its API key lives only in that folder's
-    local `.env` (git-excluded via `.git/info/exclude`, never committed).
-    `/health` is open; `/render` + `/templates` need the `x-api-key` header.
+  - Social (BrightBean Studio, `merqato-social` clone — replaces the old
+    Social Content Factory tool, removed 12 Dec 2026): Docker Compose in
+    that folder (`app` + `worker` + `postgres` + one-shot `migrate`), base
+    compose file only (the repo's dev override stays out), loopback ports
+    via `%LOCALAPPDATA%\Temp\opencode\brightbean-loopback.yml`. Local `.env`
+    there is gitignored: generated `SECRET_KEY`/`ENCRYPTION_KEY_SALT`,
+    `ALLOWED_HOSTS` incl. `social.merqato.digital`,
+    `APP_URL=https://social.merqato.digital`, `SIGNUP_MODE=closed`.
+    Owner admin: `david` (superuser); password only in
+    `%USERPROFILE%\.merqato\brightbean-admin.txt`. Containers restart
+    `unless-stopped` (incl. postgres, set via `docker update`).
   - Restart any of them: run its launcher, or reboot and log on — Startup
-    runs `MerQatoTunnel.bat`, `MerQatoWorkstation.bat`, `MerQatoSocial.bat`.
-    (Forgejo itself is the Docker pilot container; restart via Docker.)
+    runs `MerQatoTunnel.bat` and `MerQatoWorkstation.bat`; Docker Desktop
+    autostart brings back Forgejo and BrightBean. Manual BrightBean restart:
+    `docker compose -f docker-compose.yml -f %LOCALAPPDATA%\Temp\opencode\brightbean-loopback.yml up -d`
+    from the `merqato-social` folder.
 - Connector: `cloudflared` runs on the owner PC from
   `%USERPROFILE%\.merqato\cloudflared\` (binary + `token-command.txt` — the
   token lives only there and in Cloudflare, **never in git**). It auto-starts
